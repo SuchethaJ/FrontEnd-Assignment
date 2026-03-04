@@ -1,0 +1,289 @@
+﻿Section C - Interview Answers
+
+C.1 HTML Interview Questions
+1. HTML stands for HyperText Markup Language. It is the standard markup language used to structure web pages.
+2. <!DOCTYPE html> tells the browser to use standards mode (HTML5 parsing rules), preventing quirks mode.
+3. A tag is the markup token like <p>; an element is the complete node (opening tag, content, closing tag).
+4. <div> is block-level; <span> is inline-level. Both are non-semantic containers.
+5. Semantic elements describe meaning: <header>, <nav>, <main>, <section>, <article>.
+6. <section> groups related thematic content; <article> is self-contained, reusable content (blog post, news card).
+7. Use <header> for intro/branding of a page or section, <main> for primary page content, <footer> for closing metadata/links.
+8. <nav> wraps major navigation links so users and assistive tech can identify menus quickly.
+9. Block-level elements start on a new line and typically take full width; inline elements flow within text.
+10. Void elements have no closing tag/content: <img>, <br>, <hr>, <input>, <meta>, <link>.
+11. id is unique per page; class is reusable for multiple elements.
+12. data-* stores custom, non-visual metadata on elements (for JS hooks/config) without invalid HTML.
+13. alt provides text alternative for images for accessibility, SEO context, and fallback when image fails.
+14. <strong>/<em> convey semantic importance/emphasis; <b>/<i> are stylistic with no semantic emphasis by default.
+15. Meta tags provide metadata (charset, viewport, SEO description, social previews) used by browsers/search engines.
+16. viewport meta controls page scaling on mobile; crucial so responsive CSS behaves as intended.
+17. <link> loads external resources (CSS, icons, preload). <script> loads/executes JavaScript.
+18. HTML5 input types: text, email, password, number, tel, url, date, time, color, range, file, checkbox, radio.
+19. name is the key used in form submission payload and server-side parsing.
+20. GET appends data in URL (bookmarkable, cacheable, limited/sensitive risk). POST sends data in request body.
+21. <label> improves accessibility and click target. Associate using for="id" or by nesting input inside label.
+22. required enforces non-empty, pattern enforces regex format, min/max constrain numeric/date ranges.
+23. placeholder is hint text (not submitted); value is actual field value (submitted unless changed).
+24. <button> is versatile (content-rich). <input type="button"> triggers JS only. <input type="submit"> submits form.
+25. target defines where to open link. target="_blank" opens new tab; use rel="noopener noreferrer" to prevent tabnabbing.
+26. ARIA adds accessibility semantics when native HTML is insufficient (roles, states, properties).
+27. Accessible forms: labels, fieldset/legend, proper input types, clear errors, keyboard support, aria-describedby.
+28. <script> blocks parsing; defer downloads in parallel and executes after parsing in order; async executes ASAP, order not guaranteed.
+29. Entities represent reserved/special chars: &lt;, &gt;, &amp;, &quot;, &nbsp;.
+30. <picture> allows art direction/responsive source selection via <source>; <img> alone has single source.
+31. srcset provides multiple image candidates (resolution/width descriptors) so browser picks best one.
+32. <audio> embeds sound; <video> embeds audiovisual media with tracks/poster/controls.
+33. Use <iframe src="...">; apply sandbox, allow list, referrerpolicy, and trusted origins to reduce clickjacking/XSS risk.
+34. Shadow DOM encapsulates DOM/CSS for web components, avoiding style leakage and naming conflicts.
+35. contenteditable makes element content user-editable in-place (rich-text-like editing).
+
+C.2 CSS Interview Questions
+1. CSS stands for Cascading Style Sheets; it controls presentation of HTML.
+2. CSS can be applied inline, internal (<style>), or external (.css file via <link>).
+3. Inline: style attribute (highest specificity, poor maintainability). Internal: page-scoped. External: reusable and best practice.
+4. Selectors target elements: universal, type, class, id, attribute, pseudo-class, pseudo-element, combinators.
+5. * selects all elements.
+6. .class targets shared group; #id targets one unique element.
+7. Class is reusable and lower specificity than id.
+8. Pseudo-classes: :hover, :focus, :active, :visited, :nth-child().
+9. Pseudo-elements: ::before, ::after, ::first-letter, ::first-line, ::selection.
+10. :hover when pointer is over; :active during activation/click press.
+11. Box model = content + padding + border + margin.
+12. Margin is outer spacing; padding is inner spacing between content and border.
+13. Margin collapse merges adjacent vertical margins of block elements in normal flow.
+14. box-sizing: border-box includes padding+border in declared width/height, simplifying layouts.
+15. Default box-sizing is content-box.
+16. content-box excludes padding/border from width; border-box includes them.
+17. display values: block, inline, inline-block, none, flex, grid, table, contents, list-item.
+18. display:none removes from layout and accessibility tree flow; visibility:hidden keeps layout space but hides rendering.
+19. inline-block lets element flow inline but keep width/height and vertical padding/margins.
+20. block takes full line; inline-block sits inline and supports sizing.
+21. Specificity is selector weight comparison: inline > id > class/attr/pseudo-class > element/pseudo-element.
+22. Common weights: inline 1000, id 100, class/attr/pseudo-class 10, element/pseudo-element 1.
+23. Cascade resolves conflicts using origin, importance, specificity, then source order.
+24. !important overrides normal cascade; avoid overuse because it makes styles hard to maintain/debug.
+25. position values: static, relative, absolute, fixed, sticky.
+26. relative offsets from normal position; absolute positions relative to nearest positioned ancestor.
+27. fixed pins element to viewport, useful for sticky headers/FABs.
+28. sticky behaves relative until threshold, then fixed within scroll container.
+29. z-index controls stacking order for positioned elements (and flex/grid items in some cases).
+30. Stacking context is an isolated layering context created by properties like position+z-index, opacity<1, transform.
+31. Units: px absolute; % relative to parent; em relative to font-size; rem to root font-size; vh/vw to viewport.
+32. em depends on current element; rem depends on root html font-size.
+33. Use relative units for responsive/scalable UI; absolute units for precise fixed needs.
+34. Viewport units: vh/vw based on viewport height/width; vmin/vmax use smaller/larger viewport dimension.
+35. Media queries apply styles conditionally (screen size, orientation, features).
+36. Mobile-first starts with small-screen styles then progressively enhances with min-width breakpoints.
+37. min-width applies upward (>=); max-width applies downward (<=).
+38. CSS variables: custom properties defined as --name and read via var(--name); support theming and runtime changes.
+39. calc() combines units/math in CSS, e.g., width: calc(100% - 2rem).
+40. Preprocessors (Sass/Less) add variables, nesting, mixins, partials, functions for scalable styles.
+
+C.3 JavaScript Introduction & V8 Engine
+1. JavaScript is a high-level, dynamic, prototype-based language used for interactive web and server applications.
+2. Interpreted executes line-by-line; compiled translates ahead-of-time. Modern JS uses JIT (parse + compile at runtime).
+3. V8 is Google's JS engine used by Chrome, Edge (Chromium), Node.js, Deno, Electron.
+4. JIT compiles hot code during execution for near-native speed.
+5. Call Stack tracks active execution contexts (function calls). LIFO; stack overflow happens with deep recursion.
+6. V8 flow: Parser creates AST, Ignition generates bytecode, code executes, TurboFan optimizes hot paths to machine code.
+7. Heap stores objects/functions (dynamic memory); stack stores call frames and primitive local references.
+8. V8 optimizes with inline caches, hidden classes, escape analysis, speculative optimization and deoptimization.
+9. Parse: tokenize + AST. Compile: bytecode/JIT machine code. Execute: run with runtime optimizations.
+10. Hidden Classes give objects consistent internal shapes so property access becomes fast and optimizable.
+
+C.4 Variables (var, let, const)
+1. var, let, const.
+2. var is function-scoped and re-declarable; let is block-scoped and reassignable; const is block-scoped and not reassignable.
+3. const binding cannot be reassigned, but referenced object/array contents can mutate.
+4. var: function/global scope. let/const: block scope.
+5. In sloppy mode it creates an implicit global (bug-prone); in strict mode it throws ReferenceError.
+6. TDZ is the period between scope start and declaration where let/const exist but are uninitialized.
+7. Function scope (var) lives for whole function; block scope (let/const) exists only inside {} block.
+8. var causes hoisting confusion, accidental redeclaration, and no block scope.
+9. No. const must be initialized at declaration.
+10. let can be reassigned; const cannot.
+11. Output: 20 then 20. Reason: var is function-scoped, inner declaration overwrites same variable.
+12. Output: 20 then 10. Reason: block-scoped shadow variable.
+13. Output: [1,2,3,4], then TypeError on reassignment to const.
+14. Shadowing means inner scope variable uses same name as outer and temporarily hides outer one.
+15. Best practice: default to const, use let when reassignment is needed, avoid var, keep scope minimal, enable strict mode/linting.
+
+C.5 Hoisting
+1. Hoisting is JavaScript's behavior of registering declarations before execution.
+2. function declarations, var declarations, let/const/class declarations (but uninitialized until declaration line).
+3. Yes, let/const are hoisted but remain in TDZ until initialized.
+4. var gets initialized to undefined before execution.
+5. var can be accessed as undefined; let/const throw ReferenceError before declaration line.
+6. Creation phase sets scope bindings; execution phase runs statements and assigns values.
+7. TDZ during hoisting means binding exists but cannot be accessed yet.
+8. Function declarations are fully hoisted; function expressions follow variable hoisting rules.
+9. Arrow functions assigned to let/const/var are not callable before initialization/assignment.
+10. Classes are hoisted but in TDZ; accessing before declaration throws ReferenceError.
+11. Output: undefined, then 5.
+12. Output: ReferenceError (cannot access b before initialization).
+13. Output: Function Declaration.
+14. Output: TypeError (test is undefined, not a function).
+15. Output: undefined then 20 (local var x hoisted inside foo).
+16. Output: undefined then ReferenceError for b.
+17. Output: ReferenceError due to TDZ for inner let a.
+18. Output: "undefined" then "function".
+19. Output sequence: Second, First, First.
+20. Behavior: outer logs undefined (local x hoisted), inner logs undefined then 3, outer logs 2 after inner; due to function-scoped var hoisting in each scope.
+
+C.6 Functions
+1. Function declaration, function expression, arrow function, method shorthand, constructor Function (rare), IIFE.
+2. Declaration is hoisted fully; expression is assigned at runtime.
+3. Arrow functions are concise, lexical this, no own arguments, cannot be used as constructors.
+4. Parameters are function definition variables; arguments are actual passed values.
+5. Default parameters supply fallback values when argument is missing/undefined.
+6. Rest parameters collect variable number of args into array (...args).
+7. Spread expands iterable into elements; rest collects elements.
+8. IIFE runs immediately to create private scope and avoid global pollution.
+9. Callback is a function passed to another function to be invoked later.
+10. Function declaration hoisting includes callable body; variable hoisting gives undefined before assignment.
+11. Declarations callable before line; expressions/arrow depend on variable initialization.
+12. Higher-order functions accept/return functions (map/filter/reduce examples).
+13. Arrow this is lexical (from enclosing scope); regular function this depends on call-site.
+14. arguments exists in regular functions, not in arrow functions (use rest).
+15. Currying transforms f(a,b) into f(a)(b), enabling partial application.
+16. Output: 15 then 30.
+17. Output: [1,2,3,4,5] and "object".
+18. Output: 10 then ReferenceError (a not defined globally).
+19. Output: 15.
+20. Output: 10 (closure remembers outer x).
+
+C.7 Higher-Order Functions
+1. A higher-order function takes functions as arguments or returns a function.
+2. First-class citizens means functions can be stored, passed, returned like any other value.
+3. JS supports HOF because functions are objects/values and lexical closures exist.
+4. Built-in HOF examples: map(), filter(), reduce().
+5. Yes. Example: multiplier(f){ return n => n*f; }
+6. map() takes callback and returns transformed array.
+7. filter() takes predicate callback and returns items passing condition.
+8. reduce() takes reducer callback to accumulate to one value.
+9. Regular function typically takes data only; HOF includes function arguments/returns.
+10. Example: const twice = fn => x => { fn(x); fn(x); }.
+11. Function composition combines small functions into pipelines; HOFs enable reusable composition helpers.
+12. Benefits: readability, reusability, abstraction, less duplication, testable pure logic.
+13. Same HOF can apply different callback behavior without rewriting loop logic.
+14. HOFs are a core functional programming concept (immutability, pure transformations, composition).
+15. Closure example: function counter(){ let c=0; return ()=>++c; }
+16. Output: Hello then Hello.
+17. Output: 10.
+18. Output: [2,4,6].
+19. Output: 8.
+20. Output: 1, 2, 3.
+
+C.8 Callback Functions
+1. A callback is a function passed to another function to execute later.
+2. Used for customization, reuse, event handling, async completion handling.
+3. Pass by reference: doWork(data, callbackFn).
+4. Regular function is standalone; callback is invoked by another function's logic.
+5. Examples: setTimeout, addEventListener, Array.map/forEach/filter.
+6. Sync callbacks run immediately in current call stack; async callbacks run later (timer/I/O/event).
+7. map() synchronously calls callback for each item and returns new array.
+8. setTimeout callback executes after delay via event loop.
+9. Pass parameters when invoking callback: callback(value, index).
+10. Anonymous callback is inline function; named callback is separately declared and reusable.
+11. Advantages: flexible behavior injection, separation of concerns, async flow support.
+12. Event handling: callback runs when event occurs (click/input/submit).
+13. Array methods call callback per element to transform/filter/side-effect.
+14. Callback hell is deeply nested callbacks, reducing readability/maintainability/error handling clarity.
+15. Avoid with Promises, async/await, modular functions, and proper error propagation.
+16. Callbacks notify completion of async operations without blocking main thread.
+17. Event loop dequeues callback tasks when call stack is empty.
+18. Error-first callback pattern: callback(err, result).
+19. Limitations: inversion of control, nesting, harder composition/cancellation, error handling complexity.
+20. Output:
+   Processing: 5
+   Result: 10
+
+C.9 Objects
+1. Objects are key-value collections. Create with literals {}, constructors, or Object.create.
+2. Dot notation for known valid identifiers; bracket notation for dynamic/special-character keys.
+3. Add/modify: obj.key=value; delete: delete obj.key.
+4. delete removes object property (returns true/false), not variable declarations.
+5. this in methods refers to calling object context (depends on invocation style).
+6. Creation styles: literal {}, function constructor/new, Object.create(proto).
+7. Object destructuring extracts properties into variables: const {name, age} = obj.
+8. Shallow copy copies top level only; deep copy recursively duplicates nested structures.
+9. Object.keys -> keys array, Object.values -> values array, Object.entries -> [key,value] pairs.
+10. Use "key" in obj, obj.hasOwnProperty("key"), or Object.hasOwn(obj,"key").
+11. Output: { name: "John" }.
+12. Output: 456 (both b and c become same string key "[object Object]").
+13. Output: 1 then { b:2, c:3 }.
+14. Output: undefined (or global name if non-strict environment), because method detached from object.
+15. Output: 3 then 3 (spread made shallow copy, nested object shared).
+
+C.10 Arrays & Array Methods
+1. Array is ordered indexed collection. Create via [] or new Array().
+2. map returns new transformed array; forEach runs side effects and returns undefined.
+3. filter returns new array containing elements where callback returns truthy.
+4. reduce folds array to single value using accumulator callback.
+5. push adds to end; pop removes/returns last element.
+6. map example: [1,2].map(x=>x*2) => [2,4]; original array unchanged.
+7. filter example: [1,2,3].filter(x=>x>1) => [2,3].
+8. reduce callback receives accumulator/current/index/array; accumulator carries running result.
+9. Chain by returning arrays until final reducer: arr.map(...).filter(...).reduce(...).
+10. map is one-to-one transformation; reduce is many-to-one aggregation.
+11. map polyfill:
+   Array.prototype.myMap = function(cb,thisArg){ const out=[]; for(let i=0;i<this.length;i++){ if(i in this) out.push(cb.call(thisArg,this[i],i,this)); } return out; }
+12. filter polyfill:
+   Array.prototype.myFilter = function(cb,thisArg){ const out=[]; for(let i=0;i<this.length;i++){ if(i in this && cb.call(thisArg,this[i],i,this)) out.push(this[i]); } return out; }
+13. reduce polyfill:
+   Array.prototype.myReduce = function(cb,init){ let i=0,acc=init; if(acc===undefined){ while(!(i in this)&&i<this.length)i++; if(i>=this.length) throw TypeError('empty'); acc=this[i++]; } for(;i<this.length;i++){ if(i in this) acc=cb(acc,this[i],i,this); } return acc; }
+14. Time complexity for map/filter/reduce is O(n) each.
+15. For sparse arrays, map/filter/reduce skip empty slots (holes).
+16. Output: [2,4,6,8,10] and original [1,2,3,4,5].
+17. Output: [2,4].
+18. Output: 15.
+19. Output: 24.
+20. Output: { 25: 2, 30: 1 }.
+
+C.11 Destructuring
+1. Destructuring unpacks values/properties from arrays/objects into variables.
+2. Array destructuring matches by position: const [a,b]=arr.
+3. Object destructuring matches by property name: const {name}=obj.
+4. Default values: const [a=10]=[]; const {x=1}={};
+5. Rest gathers remaining items/properties: const [a,...rest]=arr; const {x,...restObj}=obj.
+6. Rename with colon: const {firstName: fName} = person.
+7. Nested destructuring extracts deep values: const {address:{city}} = user.
+8. Swap: [a,b] = [b,a].
+9. In params: function greet({name,age}) { ... }
+10. Output: a=1, b=2, rest=[3,4,5].
+
+C.12 Data Types & Data Comparison
+1. Primitive types: string, number, bigint, boolean, undefined, symbol, null.
+2. Reference types: object, array, function, date, map, set, etc.
+3. typeof returns type string, e.g., typeof 10 => "number".
+4. undefined means not assigned; null is intentional empty value.
+5. NaN means invalid numeric result; check with Number.isNaN(value).
+6. Type coercion converts types: implicit by operators ("5"-1), explicit via Number(), String(), Boolean().
+7. == compares after coercion; === compares type and value strictly.
+8. Truthy values evaluate to true. Falsy values are exactly: false, 0, -0, 0n, "", null, undefined, NaN.
+9. Output: "object", "undefined", "number", "object", "object".
+10. Output: true, false, true, false, true, false.
+
+C.13 Bonus Tricky Interview Questions
+1. Output: 3 3 3 (var shared across loop callbacks).
+2. Output: 0 1 2 (let creates new binding each iteration).
+3. Output: length 11, arr[5] is undefined.
+4. Output:
+   ""
+   "[object Object]"
+   "[object Object]"
+   "[object Object][object Object]"
+5. Output: 10, NaN, false, true.
+6. Output: { a: 3, b: 2 } (last duplicate key wins).
+7. Output: [1,2,3,4] and [1,2,3,4] (same reference).
+8. Output: Arguments object containing 1,2,3.
+9. Output: 10.
+10. Output: 1, 2, then ReferenceError: x is not defined.
+11. Output: [2,4,6, <7 empty items>, 20] (holes preserved by map).
+12. Output: ReferenceError (inner x accessed in TDZ before initialization).
+13. Output: "string".
+14. Output: 1 3.
+15. Output:
+   5 10
+   5 10
+

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="#" class="logo">ShopBoard</a>
+
+      <form style="flex: 1; max-width: 420px;">
+        <label for="search" style="position:absolute;left:-9999px;">Search products</label>
+        <input id="search" type="search" placeholder="Search products..." />
+      </form>
+
+      <div class="skills-badges" aria-label="User profile">
+        <span class="badge">Admin User</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container hero-content">
+      <aside class="project-card" aria-label="Sidebar menu">
+        <h2 style="margin-bottom: 14px;">Menu</h2>
+        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+          <li><a class="button" href="#">Dashboard</a></li>
+          <li><a class="button" href="#">Products</a></li>
+          <li><a class="button" href="#">Orders</a></li>
+          <li><a class="button" href="#">Analytics</a></li>
+          <li><a class="button" href="#">Settings</a></li>
+        </ul>
+      </aside>
+
+      <section aria-labelledby="products-title">
+        <h2 id="products-title" style="margin-bottom: 18px;">Products</h2>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <img src="https://via.placeholder.com/320x180" alt="Wireless Headphones" style="border-radius: 8px; margin-bottom: 12px;" />
+            <h3>Wireless Headphones</h3>
+            <p><strong>Price:</strong> $89.99</p>
+            <p><strong>Status:</strong> <span class="badge">In Stock</span></p>
+          </article>
+
+          <article class="project-card">
+            <img src="https://via.placeholder.com/320x180" alt="Smart Watch" style="border-radius: 8px; margin-bottom: 12px;" />
+            <h3>Smart Watch</h3>
+            <p><strong>Price:</strong> $149.00</p>
+            <p><strong>Status:</strong> <span class="badge">Low Stock</span></p>
+          </article>
+
+          <article class="project-card">
+            <img src="https://via.placeholder.com/320x180" alt="Bluetooth Speaker" style="border-radius: 8px; margin-bottom: 12px;" />
+            <h3>Bluetooth Speaker</h3>
+            <p><strong>Price:</strong> $59.50</p>
+            <p><strong>Status:</strong> <span class="badge">In Stock</span></p>
+          </article>
+
+          <article class="project-card">
+            <img src="https://via.placeholder.com/320x180" alt="Gaming Mouse" style="border-radius: 8px; margin-bottom: 12px;" />
+            <h3>Gaming Mouse</h3>
+            <p><strong>Price:</strong> $39.99</p>
+            <p><strong>Status:</strong> <span class="badge">Out of Stock</span></p>
+          </article>
+
+          <article class="project-card">
+            <img src="https://via.placeholder.com/320x180" alt="Mechanical Keyboard" style="border-radius: 8px; margin-bottom: 12px;" />
+            <h3>Mechanical Keyboard</h3>
+            <p><strong>Price:</strong> $99.00</p>
+            <p><strong>Status:</strong> <span class="badge">In Stock</span></p>
+          </article>
+
+          <article class="project-card">
+            <img src="https://via.placeholder.com/320x180" alt="4K Monitor" style="border-radius: 8px; margin-bottom: 12px;" />
+            <h3>4K Monitor</h3>
+            <p><strong>Price:</strong> $299.99</p>
+            <p><strong>Status:</strong> <span class="badge">Low Stock</span></p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

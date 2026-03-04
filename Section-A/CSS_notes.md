@@ -1,0 +1,13 @@
+A.2 CSS Fundamentals
+1. Explain the CSS box model.
+The CSS box model describes how elements are structured and spaced in a webpage layout. Every element is treated as a rectangular box consisting of four main parts. The content area contains the actual text or image inside the element. Padding is the space between the content and the border. The border surrounds the padding and content. Margin is the space outside the border that separates the element from other elements. Understanding the box model is essential for controlling spacing and layout in CSS.
+2. What is CSS specificity and how is it calculated?
+CSS specificity determines which style rule is applied when multiple rules target the same element. The browser calculates specificity based on the type of selectors used. Inline styles have the highest priority. ID selectors have higher specificity than class selectors. Class selectors, attribute selectors, and pseudo classes have higher priority than element selectors. Element selectors have the lowest priority. For example, a rule with an ID selector will override a rule with only a class selector.
+3. What is the difference between margin and padding?
+Margin controls the space outside an element, separating it from other elements on the page. Padding controls the space inside the element between the content and its border. Increasing padding expands the element internally, while increasing margin pushes other elements away from it.
+4. How does position relative differ from position absolute?
+When an element has position relative, it remains in the normal document flow but can be shifted using top, bottom, left, or right. The space originally occupied by the element is still preserved. When an element has position absolute, it is removed from the normal document flow and positioned relative to the nearest ancestor that has a position other than static. If no such ancestor exists, it is positioned relative to the entire page.
+5. What is the difference between display none and visibility hidden?
+When display is set to none, the element is completely removed from the page layout and other elements behave as if it does not exist. When visibility is set to hidden, the element becomes invisible but still occupies its original space in the layout.
+6. How do you center elements horizontally and vertically?
+Elements can be centered horizontally using margin auto for block elements with a fixed width. Flexbox can also be used by setting display flex on the parent container and using justify content center and align items center. Grid layout can achieve the same result using place items center. These modern layout systems provide the easiest way to center elements both horizontally and vertically.

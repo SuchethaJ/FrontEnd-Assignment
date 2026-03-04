@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="#home" class="logo">DevPortfolio</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <img
+          src=""
+          alt="Portrait of the developer"
+          class="profile-image"
+        >
+        <div class="hero-text">
+          <h1 id="hero-title">Hi, I am Suchetha</h1>
+          <p>I am a front-end developer who builds fast, accessible, and responsive web experiences.</p>
+          <a href="#projects" class="button">View Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">About Me</h2>
+        <p>
+          I enjoy turning complex ideas into clear interfaces. My focus is clean code, maintainable systems,
+          and strong user experience across devices.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 id="skills-title">Skills</h2>
+        <div class="skills-badges" role="list" aria-label="Technical skills">
+          <span class="badge" role="listitem">HTML5</span>
+          <span class="badge" role="listitem">CSS3</span>
+          <span class="badge" role="listitem">JavaScript</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 id="projects-title">Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Task Manager App</h3>
+            <p>A productivity app with filtering, local storage, and a clean UI for daily planning.</p>
+          </article>
+          <article class="project-card">
+            <h3>Weather Dashboard</h3>
+            <p>A responsive dashboard that fetches weather data and visualizes forecast trends.</p>
+          </article>
+          <article class="project-card">
+            <h3>Commerce Landing Page</h3>
+            <p>A conversion-focused landing page optimized for performance and accessibility.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Contact</h2>
+        <form class="contact-form" action="#" method="post">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required minlength="10" maxlength="600"></textarea>
+          </div>
+          <button type="submit" class="button">Submit</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Suchetha. All rights reserved.</p>
+      <ul class="social-links" aria-label="Social media links">
+        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
